@@ -55,7 +55,15 @@ Checks 1 to 13 run per entry point. Mark a check that cannot apply to an entry p
 
     If the package manager has an audit command that only reads the lockfile (`npm audit --omit=dev`, `pnpm audit`, `pip-audit -r`), run it and report critical and high advisories in shipped dependencies. For a whole-repo review, run this check over the current manifests instead of a diff.
 
-Done when every entry point in scope has a confirmed, broken or n/a verdict for each of checks 1 to 13, check 14 has run once, and each verdict has its evidence line noted.
+15. **Post-quantum readiness (advisory)**: for a whole-repo review, or a diff that touches cryptography, TLS config or key handling:
+    - inventory where RSA, ECDH, ECDSA, Ed25519 or X25519 is used for key exchange, signing or encryption, with the `path:line` and the library;
+    - flag algorithms hardcoded at the call site (no config value, no key id, no version field in stored ciphertext or tokens), because those make a later swap a code change in every place;
+    - note whether TLS on the service's own listeners and outbound clients can offer hybrid ML-KEM key exchange (`X25519MLKEM768`), from the platform config or the runtime's TLS library version, or say it cannot be told from the repo;
+    - set the inventory against how long each asset must stay confidential, from the threat model.
+
+    These findings are rated low and never change the verdict. Weak or broken cryptography today (no TLS, MD5 or SHA-1 for integrity, static IVs, a hand-rolled cipher) is not this check: rate it by the rubric under checks 8 or 12.
+
+Done when every entry point in scope has a confirmed, broken or n/a verdict for each of checks 1 to 13, check 14 has run once, check 15 has run where it applies, and each verdict has its evidence line noted.
 
 Rate each finding with the severity rubric in `GLOSSARY.md`, and set the report's verdict from the findings by the rule there: DO NOT SHIP for any critical or high, SHIP WITH FIXES for any medium and nothing higher, SHIP otherwise. The verdict is never softened by how hard a fix looks or how soon the release is.
 
@@ -88,6 +96,10 @@ What was out of scope or unreachable, and why.
 
 ## Model drift
 Entry points found in code that the threat model does not list. These go into the model next.
+
+## Post-quantum readiness (advisory)
+| Where (path:line) | Algorithm | Used for | Hardcoded? | Data it protects, and for how long |
+TLS hybrid ML-KEM: <offered | not offered | cannot tell from the repo>
 ```
 
 Write the `Scope:` line exactly in one of the three forms above, with full SHAs: `/pre-release` reads it to decide whether this review covers the release.

@@ -31,6 +31,9 @@ How bad a finding is, rated from its actor and impact sentence, never from its b
 **Verdict**:
 The outcome of a `/threat-review`, set by its findings alone. DO NOT SHIP: any critical or high. SHIP WITH FIXES: any medium, nothing higher; the mediums ship as known issues. SHIP: low findings or none.
 
+**Crypto agility**:
+How easily the system can change a cryptographic algorithm: by config or a key id, rather than by editing every call site. It matters for the move to post-quantum algorithms (ML-KEM for key exchange, ML-DSA for signatures). `/threat-review` check 15 reports it as advisory findings that never block a release.
+
 **Fail open / fail closed**:
 What a check does when the thing it depends on is missing or errors. A tier check that returns "no limit" when the billing service is down fails open. A gate that refuses when its secret is unset fails closed.
 
