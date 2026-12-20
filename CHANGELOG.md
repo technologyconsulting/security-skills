@@ -2,6 +2,10 @@
 
 Each entry may carry an `After upgrading:` line. `/upgrade-security-skills` reads those lines and does the repo-side steps they name.
 
+## 0.6.1 (2026-12-20)
+
+- **`/threat-review` check 15 wording.** Weak cryptography found today was sent to "checks 8 or 12"; check 8 is about input reaching output. It is now reported as an ordinary finding under the severity rubric, with check 12 named for token and signature algorithms.
+
 ## 0.6.0 (2026-12-20)
 
 Small fixes, a worked example and a test fixture.

@@ -61,7 +61,7 @@ Checks 1 to 13 run per entry point. Mark a check that cannot apply to an entry p
     - note whether TLS on the service's own listeners and outbound clients can offer hybrid ML-KEM key exchange (`X25519MLKEM768`), from the platform config or the runtime's TLS library version, or say it cannot be told from the repo;
     - set the inventory against how long each asset must stay confidential, from the threat model.
 
-    These findings are rated low and never change the verdict. Weak or broken cryptography today (no TLS, MD5 or SHA-1 for integrity, static IVs, a hand-rolled cipher) is not this check: rate it by the rubric under checks 8 or 12.
+    These findings are rated low and never change the verdict. Weak or broken cryptography today (no TLS, MD5 or SHA-1 for integrity, static IVs, a hand-rolled cipher) is not this check: report it as an ordinary finding rated by the severity rubric in `GLOSSARY.md` (a token or signature algorithm falls under check 12).
 
 Done when every entry point in scope has a confirmed, broken or n/a verdict for each of checks 1 to 13, check 14 has run once, check 15 has run where it applies, and each verdict has its evidence line noted.
 
