@@ -1,2 +1,5 @@
 node_modules/
 .DS_Store
+
+# Stray build or download artefacts
+*.whl
