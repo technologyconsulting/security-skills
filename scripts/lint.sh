@@ -42,7 +42,19 @@ done < <(sed -n 's/^[[:space:]]*"\(\.\/skills\/[^"]*\)".*/\1/p' .claude-plugin/p
 # 4. Nothing from the security-team bucket ships before it is promoted.
 grep -q 'skills/security-team/' .claude-plugin/plugin.json && problem "plugin.json: ships a security-team skill"
 
-# 5. Shell scripts parse.
+# 5. Every path:line in the worked example points at a real line of the fixture.
+ex=examples/relay-notes
+for doc in "$ex/CHECKLIST.md" "$ex"/docs/security/THREAT-MODEL.md "$ex"/docs/security/reviews/*.md; do
+  [ -f "$doc" ] || continue
+  while IFS= read -r ref; do
+    file="${ref%%:*}"; line="${ref##*:}"
+    if [ ! -f "$ex/$file" ]; then problem "example: $doc cites $ref, no such file"
+    elif [ "$line" -gt "$(wc -l < "$ex/$file")" ]; then problem "example: $doc cites $ref, past the end of the file"
+    fi
+  done < <(grep -oE 'src/[A-Za-z0-9_./-]+\.ts:[0-9]+' "$doc" | sort -u)
+done
+
+# 6. Shell scripts parse.
 for f in scripts/*.sh; do bash -n "$f" || problem "syntax: $f"; done
 
 [ "$fail" = 0 ] && echo "lint: ok"

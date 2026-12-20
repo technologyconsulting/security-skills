@@ -17,4 +17,6 @@ Per-company facts (deploy command, secret store, auth model, tenant model) live 
 
 UK English. No em-dashes anywhere in this repo's prose; where a sentence reaches for one, rewrite it with a comma, colon, full stop, parentheses or a conjunction.
 
+Before changing a skill's behaviour, run it against `examples/relay-notes` as its `CHECKLIST.md` describes, and say in the pull request which rows it found. Keep the worked example under `examples/relay-notes/docs/security/` in step with the skills.
+
 Shared language is in [`GLOSSARY.md`](./GLOSSARY.md). Use its terms in skills and docs.
