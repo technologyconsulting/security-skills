@@ -33,9 +33,13 @@ installed="$(version_of "$MANIFEST")"
 latest=""
 if [ "$mode" != "--fresh" ] && [ -f "$CACHE" ]; then
   now=$(date +%s)
-  mtime=$(stat -f %m "$CACHE" 2>/dev/null || stat -c %Y "$CACHE" 2>/dev/null || echo 0)
+  # GNU stat first: on Linux, BSD-style `stat -f` means "filesystem status" and
+  # prints a block of text instead of failing. BSD stat rejects `-c` cleanly.
+  mtime=$(stat -c %Y "$CACHE" 2>/dev/null || stat -f %m "$CACHE" 2>/dev/null || echo 0)
+  case "$mtime" in ''|*[!0-9]*) mtime=0 ;; esac
   if [ $((now - mtime)) -lt "$MAX_AGE" ]; then
     latest="$(cat "$CACHE" 2>/dev/null)"
+    printf '%s' "$latest" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' || latest=""
   fi
 fi
 
@@ -43,6 +47,8 @@ if [ -z "$latest" ]; then
   tmp="$(mktemp 2>/dev/null || echo /tmp/security-skills-version.$$)"
   if curl -fsSL --max-time 3 "$SOURCE" -o "$tmp" 2>/dev/null; then
     latest="$(version_of "$tmp")"
+    # Only a plain version reaches the cache or the session context.
+    printf '%s' "$latest" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' || latest=""
     if [ -n "$latest" ]; then
       mkdir -p "$CACHE_DIR" 2>/dev/null && printf '%s\n' "$latest" > "$CACHE" 2>/dev/null
     fi
