@@ -70,7 +70,7 @@ A checklist asks "is the input validated". A threat model asks "who can reach th
 
 ## Contributing
 
-Read [`SCOPE.md`](./SCOPE.md) first. Issues that describe an observed failure in a real session are welcome. New skills in `engineering/` are closed; the `security-team/` bucket takes proposals that come with a system the skill was tested on.
+Read [`SCOPE.md`](./SCOPE.md) first. To report a vulnerability in the pack itself, see [`SECURITY.md`](./SECURITY.md). Issues that describe an observed failure in a real session are welcome. New skills in `engineering/` are closed; the `security-team/` bucket takes proposals that come with a system the skill was tested on.
 
 ## Licence
 
