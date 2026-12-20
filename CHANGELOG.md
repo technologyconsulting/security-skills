@@ -2,6 +2,18 @@
 
 Each entry may carry an `After upgrading:` line. `/upgrade-security-skills` reads those lines and does the repo-side steps they name.
 
+## 0.6.0 (2026-12-20)
+
+Small fixes, a worked example and a test fixture.
+
+After upgrading: re-run /setup-security-skills.
+
+- **`/secrets-audit` step 1 has a real command** that lists the env and binding names the code reads, names only. `/pre-release` check 7 runs it, instead of pointing at a grep that did not exist.
+- **`/pre-release` no longer assumes the health URL reports a SHA.** `release.md` gains `Deployed SHA from:`. With no source, the gate asks the user for it, and only a whole-repo review can cover the release.
+- **Shorter redacted shapes for short secrets.** Values under 20 characters print `starts=(short)`, because four characters of a short password give too much away.
+- **`/upgrade-security-skills` outside Claude Code** says it cannot update itself there, gives `npx skills@latest update`, and points at the changelog steps.
+- **Worked example and test fixture.** `examples/relay-notes` is a deliberately vulnerable service with nine planted holes, a `CHECKLIST.md` of what a run must find, and the threat model and review a good run produces. CI checks every `path:line` in it points at a real line.
+
 ## 0.5.0 (2026-12-20)
 
 Closes the gaps in `/threat-review` from the first review, and fixes the version check on Linux.
