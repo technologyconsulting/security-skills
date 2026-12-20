@@ -1,0 +1,35 @@
+name: check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Repo lint (versions, em-dashes, skill listings)
+        run: bash scripts/lint.sh
+      - name: shellcheck
+        run: shellcheck scripts/*.sh
+      - name: Version check runs and exits 0, with and without a cache (Linux stat regression)
+        env:
+          XDG_CACHE_HOME: ${{ runner.temp }}/cache
+          SECURITY_SKILLS_SOURCE: file://${{ github.workspace }}/.claude-plugin/plugin.json
+        run: |
+          bash scripts/check-version.sh --status
+          bash scripts/check-version.sh --status
+          echo not-a-version > "$XDG_CACHE_HOME/security-skills/latest-version"
+          bash scripts/check-version.sh --status
+      - name: claude plugin validate --strict
+        run: npx --yes @anthropic-ai/claude-code@2 plugin validate . --strict
