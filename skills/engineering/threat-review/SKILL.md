@@ -61,6 +61,8 @@ Rate each finding with the severity rubric in `GLOSSARY.md`, and set the report'
 
 ### 4. Write the report
 
+Before writing, check whether the report would be committed: `git check-ignore -q docs/security/reviews/<file>`. If it would be, and `release.md` does not record that the human chose to commit reports, write it anyway and say in the first line of the reply that the report is not ignored by git, quotes unfixed findings, and should not be pushed to a public remote before the fixes ship. `/setup-security-skills` records the choice.
+
 `docs/security/reviews/<YYYYMMDD>-<ref>.md`:
 
 ```markdown

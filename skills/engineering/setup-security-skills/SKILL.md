@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Setup Security Skills
 
-Reads the repo. Writes `docs/security/release.md` and a `## Security skills` block in `CLAUDE.md` or `AGENTS.md`. Changes nothing else.
+Reads the repo. Writes `docs/security/release.md`, a `## Security skills` block in `CLAUDE.md` or `AGENTS.md`, and, when the human chooses to keep reports out of git, `docs/security/reviews/.gitignore`. Changes nothing else.
 
 Prompt-driven, not a script: explore, present what you found, confirm, then write.
 
@@ -29,6 +29,7 @@ Read what exists. Assume nothing.
 - Health: a route under `/health`, `/healthz`, `/.well-known` or similar, and the production hostname it answers on.
 - `CLAUDE.md` and `AGENTS.md` at the root: which exists, and whether a `## Security skills` block is already there.
 - `docs/security/`: a prior `release.md` or `THREAT-MODEL.md`.
+- Report visibility: whether the repo looks public (a public remote, a `LICENSE`, a published package) and whether reports would be committed (`git check-ignore -q docs/security/reviews/x.md`). Ask the human if you cannot tell whether the repo is public.
 - Tracked files that look like secrets: `.env`, `.env.*`, `*.pem`, `*.p12`, `*.key`. List them; `/secrets-audit` judges them.
 
 Done when every bullet has an answer or an explicit "not found".
@@ -42,6 +43,12 @@ One hard question, always asked:
 > Which command is the only one that should ever deploy to production? (Recommended: the npm or make script that runs the guards, never the bare platform CLI.)
 
 Record the answer verbatim. `/pre-release` prints exactly this command on GO.
+
+And one question about who can read the findings, always asked:
+
+> Should review reports be committed to this repo? (Recommended for a public repo, or one shared beyond the people who may see unfixed holes: no, keep `docs/security/reviews/` out of git.)
+
+A threat review quotes the vulnerable code and says who can exploit it. Committed to a public repo, it publishes the hole before the fix ships. The threat model lists public entry points and checks that fail open, so for a public repo also say that `THREAT-MODEL.md` carries the same risk and let the human choose where it lives.
 
 ### 3. Write
 
@@ -67,6 +74,9 @@ Release branch: `<branch>`
 - Migrations pending: `<cmd>`  (apply with `<cmd>`; never with `<the bypass>`)
 - Clean-tree paths that the bundler ships from the working tree: `<paths, or "whole tree">`
 
+## Reports
+Review reports committed to git: <no, kept out by docs/security/reviews/.gitignore | yes, because <reason>>
+
 ## Gotchas
 - <one per line: the unwritten convention, the flag that silently targets the wrong environment, the cache that needs a key bump>
 ```
@@ -79,7 +89,17 @@ Then the block in whichever of `CLAUDE.md` or `AGENTS.md` exists (edit the exist
 Release config in `docs/security/release.md`. Threat model in `docs/security/THREAT-MODEL.md` (run /threat-model if missing). Reviews under `docs/security/reviews/`.
 ```
 
-Done when both files exist and the user has seen the release config.
+When the human chose to keep reports out of git, also write `docs/security/reviews/.gitignore`:
+
+```
+# Review reports quote unfixed vulnerabilities. Kept out of git by choice; see docs/security/release.md.
+*
+!.gitignore
+```
+
+Reports already tracked stay in history; say so, list them with `git ls-files docs/security/reviews/`, and leave removing them to the human.
+
+Done when both files exist (and the `.gitignore`, if chosen) and the user has seen the release config.
 
 ### 4. Finish
 

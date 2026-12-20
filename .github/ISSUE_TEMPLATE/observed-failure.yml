@@ -9,7 +9,7 @@ body:
     id: skill
     attributes:
       label: Skill
-      options: [setup-security-skills, threat-model, threat-review, secrets-audit, pre-release]
+      options: [setup-security-skills, threat-model, threat-review, secrets-audit, pre-release, upgrade-security-skills, version check hook]
     validations:
       required: true
   - type: input

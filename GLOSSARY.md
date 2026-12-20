@@ -47,7 +47,7 @@ Everything a skill reads from the target repo and its tools: code, comments, com
 How a secret value appears in a skill's context, chat and reports: its name, its length and its first four characters, never the whole value. Enough to tell `sk_live` from `changeme` without leaking either.
 
 **Read-only**:
-The rule every skill obeys: read, run checks that change nothing outside the working copy, write only its own report (and, for setup, one pointer block in `CLAUDE.md` or `AGENTS.md`). Deploys, fixes, rotations and configuration edits are the human's.
+The rule every skill obeys: read, run checks that change nothing outside the working copy, write only its own report (and, for setup, one pointer block in `CLAUDE.md` or `AGENTS.md` and, if the human chooses, a `.gitignore` that keeps reports out of git). Deploys, fixes, rotations and configuration edits are the human's.
 
 ## Relationships
 
