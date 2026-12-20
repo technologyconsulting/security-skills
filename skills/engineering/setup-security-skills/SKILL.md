@@ -26,7 +26,7 @@ Read what exists. Assume nothing.
 - Rollback: how to put the previous version back on each environment (for example `wrangler rollback --env production`, `vercel rollback`, `flyctl releases` plus a redeploy of the previous image, or a redeploy of the previous tag through the guarded script).
 - Tests: whether the test command reaches anything shared (a staging or production URL, a shared database, a real third-party API, a queue). Look at test setup files, `.env.test` names and fixtures. A test run that writes to a shared system is not read-only, and `/pre-release` will skip it.
 - Migrations: a `migrations/` directory and the tool that applies it. Note whether a command can apply SQL without recording it in the tracker; that is a gotcha worth caching.
-- Health: a route under `/health`, `/healthz`, `/.well-known` or similar, and the production hostname it answers on.
+- Health: a route under `/health`, `/healthz`, `/.well-known` or similar, and the production hostname it answers on. Whether it returns the build SHA or version, and which field; if not, a read-only command that does (a deployments list, a release tag). `/pre-release` needs the deployed SHA to know what changed since the last deploy.
 - `CLAUDE.md` and `AGENTS.md` at the root: which exists, and whether a `## Security skills` block is already there.
 - `docs/security/`: a prior `release.md` or `THREAT-MODEL.md`.
 - Report visibility: whether the repo looks public (a public remote, a `LICENSE`, a published package) and whether reports would be committed (`git check-ignore -q docs/security/reviews/x.md`). Ask the human if you cannot tell whether the repo is public.
@@ -36,7 +36,7 @@ Done when every bullet has an answer or an explicit "not found".
 
 ### 2. Present and confirm
 
-Summarise in one screen: the deploy command per environment, the guard hooks present, the secret-list command, the health URL, the rollback command, the release branch, the test and typecheck commands and whether tests touch anything shared, the migration tool and any gotcha. Lead with the recommended answer for each so the user can accept in a word. Ask only where exploration left a genuine branch (two deploy paths, no health route, no tests).
+Summarise in one screen: the deploy command per environment, the guard hooks present, the secret-list command, the health URL and where the deployed SHA comes from, the rollback command, the release branch, the test and typecheck commands and whether tests touch anything shared, the migration tool and any gotcha. Lead with the recommended answer for each so the user can accept in a word. Ask only where exploration left a genuine branch (two deploy paths, no health route, no tests).
 
 One hard question, always asked:
 
@@ -62,6 +62,7 @@ Written by /setup-security-skills on <date>. Edit by hand when something changes
 ## Environments
 Default target for /pre-release: production
 Release branch: `<branch>`
+Deployed SHA from: <`<field>` in the health response | `<read-only command>` | not available>
 
 | Env | Deploy command (the only one) | Rollback command | Secret list command | Health URL |
 |---|---|---|---|---|

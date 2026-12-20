@@ -29,7 +29,7 @@ Updates itself by default.
 npx skills@latest add technologyconsulting/security-skills -a <agent>  # cursor, codex, opencode, copilot, amp; omit -a to choose
 ```
 
-Include `setup-security-skills` when the installer asks which skills to take. Update with `npx skills@latest update`. These installs get no session-start version check, and `/upgrade-security-skills` is Claude Code only, so leave it out.
+Include `setup-security-skills` when the installer asks which skills to take. Update with `npx skills@latest update`. These installs get no session-start version check: run the update command now and then. `/upgrade-security-skills` works out that it is not in Claude Code and tells you that command and which changelog steps to run.
 
 </details>
 
@@ -49,6 +49,10 @@ Then run `/setup-security-skills` once per repo. It finds your deploy command, s
 | [`/upgrade-security-skills`](./skills/engineering/upgrade-security-skills/SKILL.md) | When a session opens with "a newer version is available". Updates the plugin and does what the changelog asks. | the plugin install, then via setup and threat-model |
 
 A second bucket, [`skills/security-team/`](./skills/security-team/README.md), is for people who run systems rather than write them: Linux hosts, containers, Microsoft 365. It is planned, listed, and empty until each skill has been tested on a real system.
+
+## Worked example and test fixture
+
+[`examples/relay-notes`](./examples/relay-notes/CHECKLIST.md) is a small, deliberately vulnerable service with nine planted holes, from a cross-tenant read to a comment that tries to talk the reviewer out of a check. Its [`docs/security/`](./examples/relay-notes/docs/security/) holds what a good run of the skills produces: a [threat model](./examples/relay-notes/docs/security/THREAT-MODEL.md) and a [whole-repo review](./examples/relay-notes/docs/security/reviews/20261220-whole-repo.md). [`CHECKLIST.md`](./examples/relay-notes/CHECKLIST.md) says what a run must find, so a change to a skill can be tested against it before it ships.
 
 ## Keeping findings private
 
