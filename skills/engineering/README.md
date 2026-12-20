@@ -1,6 +1,6 @@
 # Engineering
 
-Security skills for people who write and ship code. All five are shipped in the plugin.
+Security skills for people who write and ship code. All six are shipped in the plugin.
 
 ## User-invoked
 
@@ -8,6 +8,7 @@ Reachable only when you type them (`disable-model-invocation: true`).
 
 - **[setup-security-skills](./setup-security-skills/SKILL.md)**: Record how this repo ships (deploy command, secret store, health URL, checks) in `docs/security/release.md`. Run once per repo.
 - **[pre-release](./pre-release/SKILL.md)**: Read-only GO or NO-GO before a deploy, and the single command to run if GO. Never deploys.
+- **[upgrade-security-skills](./upgrade-security-skills/SKILL.md)**: Update the plugin to the latest version and run the repo-side steps the changelog names. Claude Code only.
 
 ## Model-invoked
 
