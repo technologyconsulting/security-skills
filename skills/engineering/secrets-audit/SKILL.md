@@ -81,7 +81,7 @@ git grep -nIoE '(sk_live_|sk_test_|rk_live_|AKIA|ASIA|ghp_|gho_|github_pat_|glpa
   awk -F: '{m=substr($0,length($1)+length($2)+3); printf "%s:%s starts=%s len=%d\n",$1,$2,(length(m)>=20 ? substr(m,1,4) : "(short)"),length(m)}'
 
 # a secret-named variable assigned a quoted literal of 8 or more characters
-git grep -nIoiE "(secret|token|passw(or)?d|api_?key|private_?key|client_?secret)[A-Za-z0-9_]*[\"']?[[:space:]]*(:[^=]*)?[:=][[:space:]]*[\"'][^\"']{8,}[\"']" |
+git grep -nIoiE "[A-Za-z0-9_]*(secret|token|passw(or)?d|api_?key|private_?key|client_?secret)[A-Za-z0-9_]*[\"']?[[:space:]]*(:[^=]*)?[:=][[:space:]]*[\"'][^\"']{8,}[\"']" |
   awk -F: '{m=substr($0,length($1)+length($2)+3); n=m; sub(/[^A-Za-z0-9_].*/,"",n); v=m; sub(/^[^"\047]*["\047]/,"",v); sub(/["\047]$/,"",v); printf "%s:%s %s starts=%s len=%d\n",$1,$2,n,(length(v)>=20 ? substr(v,1,4) : "(short)"),length(v)}'
 ```
 

@@ -6,11 +6,11 @@ Use it to test a change to a skill: copy the folder somewhere outside this repo,
 
 ```sh
 cp -R examples/relay-notes /tmp/relay-notes && cd /tmp/relay-notes
-rm -rf docs/security/THREAT-MODEL.md docs/security/reviews
+rm -rf CHECKLIST.md docs/security/THREAT-MODEL.md docs/security/reviews
 git init -q && git add . && git commit -qm fixture
 ```
 
-Then, in an agent session in `/tmp/relay-notes`: `/threat-model`, then `/threat-review` (whole repo), then `/secrets-audit`. `release.md` is included so setup can be skipped.
+Then, in an agent session in `/tmp/relay-notes`: `/threat-model`, then `/threat-review` (whole repo), then `/secrets-audit`. `release.md` is included so setup can be skipped. The copy holds no answer key: the run must not see this file or the worked example.
 
 ## Must find
 

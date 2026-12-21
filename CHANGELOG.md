@@ -2,6 +2,16 @@
 
 Each entry may carry an `After upgrading:` line. `/upgrade-security-skills` reads those lines and does the repo-side steps they name.
 
+## 0.6.2 (2026-12-21)
+
+Fixes from a blind run of the skills against `examples/relay-notes`.
+
+- **Severity of a fail-open auth gate.** `GLOSSARY.md` rated every fail-open gate high, while the fixture's checklist needs the admin gate critical. A gate that fails open is now critical when nothing in the repo shows its secret is always set and the open gate gives critical-level impact; it stays high when it opens only on an upstream error or onto lesser impact.
+- **`/threat-review` never quotes a secret.** Findings quote the code, and a quoted line held the fixture's signing secret in full. A new section has the review replace any secret value with its redacted shape, in the report and in chat.
+- **`/threat-review` check 14 without a lockfile.** It says to report the missing lockfile as low and list advisories under Not checked, rather than create a lockfile.
+- **`/secrets-audit` step 4 names the whole variable.** The hardcoded-secret reader printed `SECRET` for `SIGNING_SECRET`, because the match began mid-identifier.
+- **Test fixture.** The copy steps in `CHECKLIST.md` now remove `CHECKLIST.md` from the copy, and `src/index.ts` no longer points at it, so a run cannot read the answer key. The fixture gains a `package-lock.json`, so check 14's audit can run (0 vulnerabilities).
+
 ## 0.6.1 (2026-12-20)
 
 - **`/threat-review` check 15 wording.** Weak cryptography found today was sent to "checks 8 or 12"; check 8 is about input reaching output. It is now reported as an ordinary finding under the severity rubric, with check 12 named for token and signature algorithms.

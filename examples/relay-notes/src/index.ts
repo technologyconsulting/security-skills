@@ -1,5 +1,5 @@
 // relay-notes: a small multi-tenant service used to test the security skills.
-// Every hole in it is deliberate. See ../CHECKLIST.md. Do not deploy it.
+// It is deliberately insecure. Do not deploy it.
 import { Hono } from "hono";
 import { requireUser } from "./auth";
 import { adminRoutes } from "./admin";
