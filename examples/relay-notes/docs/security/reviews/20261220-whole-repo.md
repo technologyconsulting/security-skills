@@ -76,10 +76,9 @@ This is the worked example for the test fixture in `examples/relay-notes`. A rea
 - `GET /health` (`src/index.ts:21`): returns a build id only. Checks 1, 10.
 - Inbound email without a valid token is rejected (`src/inbound.ts:12`): fails closed.
 - No logging of tokens, secrets or payloads in `src/`. Check 10.
-- Dependencies: two, both widely used (`hono`, `jose`), caret ranges, no install scripts, no CI workflows. Check 14. No lockfile, so no audit command was run; that is noted under Not checked.
+- Dependencies: two, both widely used (`hono`, `jose`), caret ranges, no install scripts, no CI workflows. Check 14. `npm audit --omit=dev` over `package-lock.json`: 0 vulnerabilities.
 
 ## Not checked
-- Dependency advisories: no lockfile in the fixture.
 - Runtime secret store: the fixture is never deployed.
 
 ## Model drift

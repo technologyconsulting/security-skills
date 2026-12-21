@@ -23,8 +23,8 @@ One verified problem: a `path:line`, the code, the actor, the impact (who can do
 **Severity**:
 How bad a finding is, rated from its actor and impact sentence, never from its bug class. When torn between two, pick the higher and say why in one line.
 
-- **Critical**: an actor with no special standing (anonymous, or any user of another tenant) can, without unusual conditions, read or change another party's data, take over an account, run code on the system, or obtain a credential.
-- **High**: critical-level impact behind a precondition an attacker can plausibly meet (an account on the platform, a published token, a victim clicking a link); or an anonymous actor can cause material cost or outage (billing, email sending reputation, a resource that falls over); or an auth gate that fails open.
+- **Critical**: an actor with no special standing (anonymous, or any user of another tenant) can, without unusual conditions, read or change another party's data, take over an account, run code on the system, or obtain a credential. An auth gate that fails open is critical when the repo does not show its dependency is always present (a secret that nothing sets, an optional env var) and the open gate gives that impact.
+- **High**: critical-level impact behind a precondition an attacker can plausibly meet (an account on the platform, a published token, a victim clicking a link); or an anonymous actor can cause material cost or outage (billing, email sending reputation, a resource that falls over); or an auth gate that fails open only under a condition an attacker cannot bring about (its secret is set in the repo's config and it opens only when an upstream errors), or onto less than critical-level impact.
 - **Medium**: impact that needs an unlikely condition or an already-privileged actor; exposure limited to metadata; abuse whose cost is bounded; a missing defence where another control still holds.
 - **Low**: hardening, with no path from an actor to an impact today.
 
